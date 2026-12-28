@@ -84,6 +84,16 @@ As skills ficam em `.agents/skills/` (para o Claude Code, uma vez por clone: `mk
 - `maintain-verification-skill`: depois de merges ou refatorações que mudaram o app sem atualizar `verify-cloakbrowser-manager` (jornadas quebrando por texto ou tela que mudou, funcionalidade nova fora do mapa), ou quando o dono pedir a revisão da skill.
 - `maintain-formal-verification-skill`: quando o código coberto por `verify-trava-entre-macs` mudou depois do commit de sincronia registrado nela sem que a skill tenha sido seguida, ou quando um achado (F1, F2) for consertado.
 
+## Entrega de prévias web já autenticadas
+
+Antes de enviar qualquer link de prévia web ao usuário, todo agente deve deixar a prévia já autenticada com a conta de teste Pro correspondente ao sistema operacional em que está operando: macOS → Teste-MacBook; Linux → Teste-Linux; Windows → Teste-Windowns.
+
+O login deve estar ativo no navegador e na sessão em que o usuário abrirá o link (incluindo o navegador integrado do Codex, quando usado). Login apenas em Playwright, navegador headless, contexto temporário ou cliente de API não atende à regra. Use uma sessão própria de teste, separada da conta pessoal do Admin, e a opção de manter conectado quando disponível.
+
+Antes de entregar o link, abra ou recarregue a URL exata nesse navegador e confira o nome da conta de teste e a patente Usuário Pro, sem tela de login. Preserve essa sessão para o usuário. Se não for possível autenticar no navegador de entrega ou a conta estiver indisponível, informe o impedimento; não apresente a prévia como pronta nem peça ao usuário que faça login como etapa rotineira.
+
+Leia as credenciais somente do arquivo local privado do sistema (neste Mac, `~/.config/clocap/testes/contas.json`). Nunca inclua e-mail, senha ou token no chat, no link, no repositório ou no vault. Esta regra não autoriza remover a autenticação do produto nem alterar a conta pessoal do Admin.
+
 ## Pull requests
 
 Toda mudança entra por PR para a `main`; ninguém mescla a própria PR. O corpo segue `.github/PULL_REQUEST_TEMPLATE.md`: `Atenção:` BAIXA, MÉDIA ou ALTA, `Categoria:` (lista em `scripts/freios/categorias.json`) e uma linha `Closes <URL>`, `Parte de <URL>` ou `Sem issue`. O check "Registro da PR" exige, no head exato, uma revisão independente CLEAN (revisor diferente do autor e de quem abriu a PR) e o CI verde. ALTA exige também a seção "Prova real" com a frase PROVADO 100% REAL e o head.
@@ -99,13 +109,3 @@ PR de quem não é da casa (`revisao.da_casa` no `scripts/freios/limites.json`) 
 `python -m scripts.porteiro.mutantes_da_revisao conferir --registro <arquivo> --pr <checkout do head>` roda cada mutante do registro: o teste citado tem de passar no código como está e falhar com a troca (a primeira ocorrência de `de` na linha). Teste que não chega a rodar (erro de importação, tempo esgotado, pulado) não conta como falha. O `baixar` lê do GitHub o registro que o check aceita, nunca um arquivo da PR.
 
 Limite conhecido: a máquina não vê se quem revisou leu o diff, nem se foi mesmo outra sessão (só dois ids e o hash da transcrição). Isso fica com a auditoria depois do merge.
-
-## Entrega de prévias web já autenticadas
-
-Antes de enviar qualquer link de prévia web ao usuário, todo agente deve deixar a prévia já autenticada com a conta de teste Pro correspondente ao sistema operacional em que está operando: macOS → Teste-MacBook; Linux → Teste-Linux; Windows → Teste-Windowns.
-
-O login deve estar ativo no navegador e na sessão em que o usuário abrirá o link (incluindo o navegador integrado do Codex, quando usado). Login apenas em Playwright, navegador headless, contexto temporário ou cliente de API não atende à regra. Use uma sessão própria de teste, separada da conta pessoal do Admin, e a opção de manter conectado quando disponível.
-
-Antes de entregar o link, abra ou recarregue a URL exata nesse navegador e confira o nome da conta de teste e a patente Usuário Pro, sem tela de login. Preserve essa sessão para o usuário. Se não for possível autenticar no navegador de entrega ou a conta estiver indisponível, informe o impedimento; não apresente a prévia como pronta nem peça ao usuário que faça login como etapa rotineira.
-
-Leia as credenciais somente do arquivo local privado do sistema (neste Mac, `~/.config/clocap/testes/contas.json`). Nunca inclua e-mail, senha ou token no chat, no link, no repositório ou no vault. Esta regra não autoriza remover a autenticação do produto nem alterar a conta pessoal do Admin.
